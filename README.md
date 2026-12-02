@@ -45,14 +45,18 @@ schedule's first trade (bar 23).
 ## Grade (verified locally)
 
 Local grading through the kit (grade-local process driver) gives a dev net
-PnL of **+$96.73** over 318 trades — see `grade-local.log` in the work dir
-for the full output. For context, the live board at the time of writing has
-rank 1 at $99.50 and the rank-50 paid cutoff at $97.10, so this entry sits
-just below the paid dev zone (rank ~57). That is fine: only the race window
-decides the ranking and the $100 / top-50 rewards — the dev PnL just gates
-entry into the race (it must be above $0) and sets the dev rank. The race
-engine is the improvement that earns the USDC: +$13.58 vs v2's +$4.29 on the
-same dev window, with more trades and a smaller drawdown.
+PnL of **+$96.746235** over 318 trades, with a win rate of 1.000, a max
+drawdown of 0.002459664, a Sharpe ratio of 0.161185215, and $36.501439 paid
+in fees. All guardrails pass, and an independent L1 regrade reproduced the
+result byte for byte — the run is fully deterministic.
+
+For context, the live board at the time of writing has rank 1 at $99.50 and
+the rank-50 paid cutoff at $97.10, so this entry sits just below the paid dev
+zone (rank ~56–57, vs v2's 57th at $96.711134). That is fine: only the race
+window decides the ranking and the $100 / top-50 rewards — the dev PnL just
+gates entry into the race (it must be above $0) and sets the dev rank. The
+race engine is the improvement that earns the USDC: +$13.58 vs v2's +$4.29 on
+the same dev window, with more trades and a smaller drawdown.
 
 ## Run
 
